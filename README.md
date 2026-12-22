@@ -1,8 +1,14 @@
 # CodeAlpha-Disease_prediction_from_Medical_data
 # Disease Prediction - CodeAlpha ML Internship
+
 ## Overview
 
-Predicts whether a breast tumor is **malignant** (`1`) or **benign** (`0`) from diagnostic measurements (`Breast_Cancer_dataset.csv`), comparing Logistic Regression, Random Forest, RBF SVM (and XGBoost if installed).
+This repository implements a supervised machine learning pipeline to Predicts whether a breast tumor is **malignant** (`1`) or **benign** (`0`) from diagnostic measurements (`Breast_Cancer_dataset.csv`), comparing Logistic Regression, Random Forest, RBF SVM (and XGBoost if installed).
+
+## Features & How It Works
+- **Inputs:** Cell/tumor measurements (radius, texture, perimeter, area, smoothness, concavity, etc.) with `diagnosis` mapped to `1` (malignant) / `0` (benign) and empty/ID columns dropped.
+- **Pipeline:** Median imputation + `StandardScaler` for numeric features (plus `OneHotEncoder` if categorical columns are present), trained on a stratified 80/20 split with class balancing.
+- **Models Compared:** Logistic Regression, Random Forest, RBF SVM (and XGBoost if installed).
 
 ## Structure
 ```text
